@@ -1,0 +1,10 @@
+Self-review of artie/lob-direct-read vs artie/v2.9.0 (review.md checks).
+Intent: read BFILE data into the caller's buffer without growing the response buffer; other reads unchanged.
+Findings: none P1/P2.
+- Sibling paths: AppendClr is used only by Lob.readData when reading is set, which only BFile.ReadBytesFromPosIntoContext sets. GetClr, read, ReadBytesFromPosContext unchanged.
+- Held slices: inBuffer is never overwritten in place. appendBytes starts a new input buffer (nil, or within one value the previous chunk's, which only chunk-length reads touched); locator test covers a slice held across two values.
+- readAll scratch: only while directNeed>0; lastPacket.Write copies it, nothing else keeps it.
+- Markers: read's own marker path runs (via Peek); breakIndex/index set on the new buffer as v2.9.0 does; test covers ErrConnReset and the error left in inBuffer. lob.read doesn't handle ErrConnReset, as before (pre-existing).
+- Peek(1) relies on bytes after the value; a LOB read response always ends with msg 8/4 after msg 14.
+- [P4] a negative compressed chunk length ends the value instead of panicking as GetClr would; unreachable from a server.
+Checks: go build ./..., go vet ./network/, go test -race ./network/, root TestLobReadData/TestURowid pass; TestEncodeValue fails as on base. Oracle Free parity 0 mismatches; fetch 10.26 -> 0.05 B/B.
