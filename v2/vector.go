@@ -5,7 +5,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
-	"github.com/sijms/go-ora/v2/converters"
+	"github.com/artie-labs/go-ora/v2/converters"
 )
 
 type Vector struct {

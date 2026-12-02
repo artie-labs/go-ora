@@ -3,7 +3,7 @@ package go_ora
 import (
 	"testing"
 
-	"github.com/sijms/go-ora/v2/network"
+	"github.com/artie-labs/go-ora/v2/network"
 )
 
 func TestLobReadDataAppendsToCallersBuffer(t *testing.T) {

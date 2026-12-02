@@ -3,7 +3,7 @@ package advanced_nego
 import (
 	"errors"
 
-	"github.com/sijms/go-ora/v2/network"
+	"github.com/artie-labs/go-ora/v2/network"
 )
 
 type AdvancedNegoComm struct {

@@ -1,8 +1,8 @@
 package TestIssues
 
 import (
+	go_ora "github.com/artie-labs/go-ora/v2"
 	oracle "github.com/godoes/gorm-oracle"
-	go_ora "github.com/sijms/go-ora/v2"
 	"gorm.io/gorm"
 	"testing"
 	"time"
