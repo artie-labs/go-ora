@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sijms/go-ora/v2/configurations"
-	"github.com/sijms/go-ora/v2/trace"
+	"github.com/artie-labs/go-ora/v2/configurations"
+	"github.com/artie-labs/go-ora/v2/trace"
 )
 
 // streamConn serves a fixed byte stream to reads, in pieces of at most step bytes, as a socket does, and discards

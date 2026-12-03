@@ -4,7 +4,7 @@ import (
 	"encoding/binary"
 	"errors"
 
-	"github.com/sijms/go-ora/v2/advanced_nego/ntlmssp"
+	"github.com/artie-labs/go-ora/v2/advanced_nego/ntlmssp"
 )
 
 type NTSAuthInterface interface {

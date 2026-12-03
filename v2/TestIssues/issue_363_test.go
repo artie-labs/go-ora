@@ -1,7 +1,7 @@
 package TestIssues
 
 import (
-	go_ora "github.com/sijms/go-ora/v2"
+	go_ora "github.com/artie-labs/go-ora/v2"
 	"testing"
 	"xorm.io/xorm"
 )

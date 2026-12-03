@@ -1,4 +1,4 @@
-module github.com/sijms/go-ora/v2
+module github.com/artie-labs/go-ora/v2
 
 go 1.18
 

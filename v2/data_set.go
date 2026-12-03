@@ -2,8 +2,8 @@ package go_ora
 
 import (
 	"database/sql/driver"
-	"github.com/sijms/go-ora/v2/network"
-	"github.com/sijms/go-ora/v2/trace"
+	"github.com/artie-labs/go-ora/v2/network"
+	"github.com/artie-labs/go-ora/v2/trace"
 	"io"
 	"reflect"
 )
