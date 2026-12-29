@@ -1,0 +1,1 @@
+Reviewed the full diff against origin/artie/v2.9.0. Rejected two smaller fixes: dropping the IsJson check breaks native JSON (ORA-40569), and a larger prefetch is refused (ORA-24821). Checked on Oracle 26ai and RDS 19c: CLOB, NCLOB and BLOB with IS JSON, native JSON, sizes 0 to 1.5 MB, NULL, surrogate pairs at the limit, 300 rows over several fetches. No open findings.
