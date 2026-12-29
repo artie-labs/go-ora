@@ -717,7 +717,7 @@ func (par *ParameterInfo) decodeColumnValue(connection *Connection, temporaryLob
 			return err
 		}
 		if maxSize > 0 {
-			/*size*/ _, err = session.GetInt(8, true, true)
+			size, err := session.GetInt64(8, true, true)
 			if err != nil {
 				return err
 			}
@@ -771,9 +771,23 @@ func (par *ParameterInfo) decodeColumnValue(connection *Connection, temporaryLob
 			} else {
 				par.oPrimValue = par.BValue
 			}
-			_ /*locator*/, err = session.GetClr()
+			locator, err := session.GetClr()
 			if err != nil {
 				return err
+			}
+			// Oracle sends only the start of a longer value here, so read all of it with its locator. decodePrim does
+			// that after the fetch.
+			if size > lobPrefetchSize {
+				lob := Lob{
+					sourceLocator: locator,
+					sourceLen:     len(locator),
+					connection:    connection,
+					charsetID:     par.CharsetID,
+				}
+				if lob.isTemporary() {
+					*temporaryLobs = append(*temporaryLobs, locator)
+				}
+				par.oPrimValue = lob
 			}
 		} else {
 			par.oPrimValue = nil

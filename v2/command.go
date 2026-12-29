@@ -234,6 +234,11 @@ func (stmt *defaultStmt) basicWrite(exeOp int, parse, define bool) error {
 	return nil
 }
 
+// lobPrefetchSize is how much of a LOB Oracle sends with its row: bytes of a BLOB, or characters of a CLOB. Only JSON
+// columns are read this way with configurations.INLINE. Others are read as LONG, which has no limit, but Oracle rejects
+// that for its native JSON type (ORA-40569).
+const lobPrefetchSize = 0x8000
+
 func (stmt *defaultStmt) writeDefine() error {
 	session := stmt.connection.session
 	num := 0x7FFFFFFF
@@ -262,7 +267,7 @@ func (stmt *defaultStmt) writeDefine() error {
 			} else {
 				col.ContFlag |= 0x2000000
 				// num = 0x7FFFFFFF
-				col.MaxCharLen = 0x8000
+				col.MaxCharLen = lobPrefetchSize
 			}
 		} else {
 			col.ContFlag = 0
